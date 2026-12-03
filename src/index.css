@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --color-midnight-navy: #0B0E17;
+  --color-twilight-plum: #1E1324;
+  --color-champagne-gold: #F3D59B;
+  --color-muted-rose: #E29595;
+  --color-soft-cream: #F8F5F0;
+  --color-pure-black: #000000;
+  --color-dark-surface: #0B0E17;
+  --color-dark-on-surface: #F8F5F0;
+  --color-dark-surface-container: #181B25;
+  --color-dark-surface-container-high: #221728;
+  --color-dark-on-surface-variant: #C4C6D3;
+  --color-dark-outline: #747682;
+  --color-dark-outline-variant: #382C3E;
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-headline: "Cormorant Garamond", serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes orb-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.72; }
+  50% { transform: scale(1.16); opacity: 1; }
+}
+
+@keyframes orb-ring {
+  0%, 100% { transform: scale(1); opacity: 0.35; }
+  50% { transform: scale(1.65); opacity: 0.05; }
+}
+
+@keyframes vinyl-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes ambient-breathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.45; }
+  50% { transform: translate(-50%, -50%) scale(1.12); opacity: 0.75; }
+}
+
+@keyframes soft-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.orb-idle {
+  animation: orb-pulse 3.2s ease-in-out infinite;
+}
+
+.orb-halo {
+  animation: orb-ring 3.2s ease-in-out infinite;
+}
+
+.vinyl-spinning {
+  animation: vinyl-spin 8s linear infinite;
+}
+
+.ambient-bloom {
+  animation: ambient-breathe 4.4s ease-in-out infinite;
+}
+
+.float-cue {
+  animation: soft-float 2.8s ease-in-out infinite;
+}
+
+.constellation-line {
+  stroke-dasharray: 400;
+  stroke-dashoffset: 400;
+  transition: stroke-dashoffset 900ms cubic-bezier(0.2, 0, 0, 1), opacity 600ms ease-out;
+}
+
+.constellation-line.drawn {
+  stroke-dashoffset: 0;
+}
+
+.lyric-transition {
+  transition: opacity 550ms cubic-bezier(0.2, 0, 0, 1), transform 550ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-idle, .orb-halo, .vinyl-spinning, .ambient-bloom, .float-cue {
+    animation: none !important;
+  }
+}
