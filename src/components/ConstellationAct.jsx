@@ -160,7 +160,7 @@ export default function ConstellationAct({ onUnlockAudio, onComplete }) {
               }}
             >
               <span className="font-['Plus_Jakarta_Sans',sans-serif] text-[15px] leading-[22px] tracking-[0.25px] font-medium">
-                Read what I wrote for you →
+                Wrote smth small just for you →
               </span>
             </button>
           </div>
